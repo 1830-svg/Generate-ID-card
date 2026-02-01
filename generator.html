@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ID Card Generator</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2910/2910768.png">
+
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg,#0a0a0a,#1a1a1a); color:#eee; margin:0; padding:20px; display:flex; flex-direction:column; align-items:center; }
+    header{ display:flex; align-items:center; background:#111; width:100%; padding:12px 20px; border-bottom:2px solid #00f; margin-bottom:15px; }
+    header img{ width:32px; margin-right:10px; }
+    header h1{ font-size:20px; margin:0; color:#fff; }
+    h1 { margin-bottom:20px; color:#fff; text-shadow:0 0 8px #00f; }
+    h2 { margin-bottom:10px; color:#fff; text-shadow:0 0 6px #0ff; text-align:center; }
+    .container{ display:flex; flex-wrap:wrap; justify-content:center; gap:30px; width:100%; max-width:1200px; }
+    .form-section{ flex:1; min-width:300px; background:rgba(30,30,30,0.95); padding:20px; border-radius:20px; box-shadow:0 0 25px rgba(0,0,0,0.6); color:#ddd; }
+    .form-section label{ display:block; margin:10px 0 5px; font-weight:bold; }
+    .form-section input, .form-section select{ width:100%; padding:10px; margin-bottom:10px; border-radius:10px; border:1px solid #444; outline:none; background:#111; color:#fff; }
+    .card-section{ flex:1; min-width:400px; display:flex; flex-direction:column; align-items:center; gap:15px; }
+    .id-card{ width:400px; height:280px; border-radius:15px; padding:15px; display:flex; flex-direction:column; justify-content:space-between; color:#fff; box-shadow:0 0 25px rgba(0,0,0,0.9),0 0 15px rgba(0,255,255,0.3); position:relative; overflow:hidden; border:2px solid rgba(255,255,255,0.2);}
+    .cyber-blue { background: linear-gradient(135deg, #001f3f, #0074D9); }
+    .card-header{ display:flex; justify-content:center; align-items:center; font-size:1.4em; font-weight:bold; width:100%; margin-bottom:8px; gap:8px; }
+    .logo-icon{ font-size:1.4em; text-shadow:0 0 8px cyan; }
+    .card-body{ display:flex; justify-content:space-between; flex:1; margin-top:10px; }
+    .left{ display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+    .left .photo{ width:80px; height:100px; border-radius:10px; overflow:hidden; border:2px solid #fff; margin-bottom:6px; }
+    .left .photo img{ width:100%; height:100%; object-fit:cover; }
+    .details p{ margin:2px 0; font-size:0.85em; }
+    .right{ display:flex; flex-direction:column; align-items:center; justify-content:flex-start; margin-top:5px; gap:8px; }
+    .qr-code{ background:#fff; padding:5px; border-radius:6px; }
+    .signature-box{ text-align:center; font-size:0.8em; margin-top:5px; width:120px; }
+    .signature-box img{ width:120px; height:45px; object-fit:contain; display:block; margin:0 auto; filter:invert(1); }
+    .barcode{ margin-top:10px; }
+    .barcode-strip{ height:30px; width:100%; background:repeating-linear-gradient(to right,#fff,#fff 2px,#000 2px,#000 4px); }
+    .btn-group{ display:flex; gap:20px; }
+    button{ padding:14px 25px; border-radius:10px; border:none; background:#0074D9; color:#fff; font-weight:bold; cursor:pointer; transition:0.3s; font-size:1em; box-shadow:0 0 10px rgba(0,116,217,0.8);}
+    button:hover{ background:#005fa3; transform:translateY(-2px);}
+    .db-btn{ background:#8e44ad; display:flex; align-items:center; gap:6px; }
+    .db-btn svg{ width:18px; height:18px; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://cdn-icons-png.flaticon.com/512/1077/1077012.png" alt="Logo">
+    <h1>ID Card Generator</h1>
+  </header>
+
+  <div class="container">
+    <div class="form-section">
+      <h2>ID Information</h2>
+      <label>ID Number</label><input type="text" id="idnum" readonly>
+      <label>Full Name</label><input type="text" id="name" placeholder="Enter Name">
+      <label>Date of Birth</label><input type="date" id="dob">
+      <label>Role / Department</label><input type="text" id="role" placeholder="Enter Role">
+      <label>Email</label><input type="text" id="email" placeholder="Enter Email">
+      <label>Company</label><input type="text" id="company" placeholder="Enter Company">
+      <label>Upload Photo</label><input type="file" id="photo" accept="image/*">
+      <label>Upload Signature</label><input type="file" id="signature" accept="image/*">
+      <label>Choose Template</label>
+      <select id="template">
+        <option value="cyber-blue">Cyber Blue</option>
+      </select>
+    </div>
+
+    <div class="card-section">
+      <h2>Card Preview</h2>
+      <div class="id-card cyber-blue" id="idCard">
+        <div class="card-header">
+          <span class="logo-icon">⚡</span>
+          <span class="logo" id="cardCompany">COMPANY</span>
+        </div>
+        <div class="card-body">
+          <div class="left">
+            <div class="photo"><img id="cardPhoto" src="" alt="Photo"></div>
+            <div class="details">
+              <p><strong>ID:</strong> <span id="cardId">00001</span></p>
+              <p><strong>Name:</strong> <span id="cardName">Full Name</span></p>
+              <p><strong>DOB:</strong> <span id="cardDob">01/01/2000</span></p>
+              <p><strong>Role:</strong> <span id="cardRole">Role</span></p>
+              <p><strong>Email:</strong> <span id="cardEmail">email@example.com</span></p>
+            </div>
+          </div>
+          <div class="right">
+            <div class="qr-code" id="qrcode"></div>
+            <div class="signature-box">
+              <img id="cardSignature" src="" alt="Signature">
+              <p>Sign</p>
+            </div>
+          </div>
+        </div>
+        <div class="barcode"><div class="barcode-strip"></div></div>
+      </div>
+
+      <div class="btn-group">
+        <button id="saveBtn">Save</button>
+        <button id="shareBtn">Share</button>
+        <button class="db-btn" onclick="window.location.href='database.html'">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-database" viewBox="0 0 16 16">
+            <path d="M4.318 2.687C5.234 2.271 6.536 2 8 2s2.766.27 3.682.687C12.644 3.125 13 3.627 13 4c0 .374-.356.875-1.318 1.313C10.766 5.729 9.464 6 8 6s-2.766-.27-3.682-.687C3.356 4.875 3 4.373 3 4c0-.374.356-.875 1.318-1.313M13 5.698V7c0 .374-.356.875-1.318 1.313C10.766 8.729 9.464 9 8 9s-2.766-.27-3.682-.687C3.356 7.875 3 7.373 3 7V5.698c.271.202.58.378.904.525C4.978 6.711 6.427 7 8 7s3.022-.289 4.096-.777A5 5 0 0 0 13 5.698M14 4c0-1.007-.875-1.755-1.904-2.223C11.022 1.289 9.573 1 8 1s-3.022.289-4.096.777C2.875 2.245 2 2.993 2 4v9c0 1.007.875 1.755 1.904 2.223C4.978 15.71 6.427 16 8 16s3.022-.289 4.096-.777C13.125 14.755 14 14.007 14 13zm-1 4.698V10c0 .374-.356.875-1.318 1.313C10.766 11.729 9.464 12 8 12s-2.766-.27-3.682-.687C3.356 10.875 3 10.373 3 10V8.698c.271.202.58.378.904.525C4.978 9.71 6.427 10 8 10s3.022-.289 4.096-.777A5 5 0 0 0 13 8.698m0 3V13c0 .374-.356.875-1.318 1.313C10.766 14.729 9.464 15 8 15s-2.766-.27-3.682-.687C3.356 13.875 3 13.373 3 13v-1.302c.271.202.58.378.904.525C4.978 12.71 6.427 13 8 13s3.022-.289 4.096-.777c.324-.147.633-.323.904-.525"/>
+          </svg>
+          Database
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    const idInput = document.getElementById('idnum');
+    const nameInput = document.getElementById('name');
+    const dobInput = document.getElementById('dob');
+    const roleInput = document.getElementById('role');
+    const emailInput = document.getElementById('email');
+    const companyInput = document.getElementById('company');
+    const photoInput = document.getElementById('photo');
+    const signatureInput = document.getElementById('signature');
+    const templateSelect = document.getElementById('template');
+
+    const cardId = document.getElementById('cardId');
+    const cardName = document.getElementById('cardName');
+    const cardDob = document.getElementById('cardDob');
+    const cardRole = document.getElementById('cardRole');
+    const cardEmail = document.getElementById('cardEmail');
+    const cardCompany = document.getElementById('cardCompany');
+    const cardPhoto = document.getElementById('cardPhoto');
+    const cardSignature = document.getElementById('cardSignature');
+    const qrContainer = document.getElementById("qrcode");
+    const idCard = document.getElementById('idCard');
+
+    function generateUniqueID(length = 8) {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let id = '';
+      for (let i = 0; i < length; i++) {
+        id += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return id;
+    }
+
+    function generateQR() {
+      qrContainer.innerHTML = ""; 
+      const details = `ID:${cardId.textContent} | Name:${cardName.textContent} | DOB:${cardDob.textContent} | Role:${cardRole.textContent} | Email:${cardEmail.textContent} | Company:${cardCompany.textContent}`;
+      new QRCode(qrContainer, { text: details, width: 100, height: 100, colorDark : "#000", colorLight : "#fff" });
+    }
+
+    // Save card to LocalStorage
+    function saveCardData() {
+      let allCards = JSON.parse(localStorage.getItem('idCards')) || [];
+      const card = {
+        id: cardId.textContent,
+        name: cardName.textContent,
+        dob: cardDob.textContent,
+        role: cardRole.textContent,
+        email: cardEmail.textContent,
+        company: cardCompany.textContent
+      };
+      allCards.push(card);
+      localStorage.setItem('idCards', JSON.stringify(allCards));
+    }
+
+    // Live updates
+    nameInput.addEventListener('input', () => { cardName.textContent = nameInput.value || 'Full Name'; generateQR(); });
+    dobInput.addEventListener('input', () => { cardDob.textContent = dobInput.value || '01/01/2000'; generateQR(); });
+    roleInput.addEventListener('input', () => { cardRole.textContent = roleInput.value || 'Role'; generateQR(); });
+    emailInput.addEventListener('input', () => { cardEmail.textContent = emailInput.value || 'email@example.com'; generateQR(); });
+    companyInput.addEventListener('input', () => { cardCompany.textContent = companyInput.value || 'COMPANY'; generateQR(); });
+
+    photoInput.addEventListener('change', e => { const file = e.target.files[0]; if(file){ const reader = new FileReader(); reader.onload = ev => cardPhoto.src = ev.target.result; reader.readAsDataURL(file); }});
+    signatureInput.addEventListener('change', e => { const file = e.target.files[0]; if(file){ const reader = new FileReader(); reader.onload = ev => cardSignature.src = ev.target.result; reader.readAsDataURL(file); }});
+
+    templateSelect.addEventListener('change', () => { idCard.className = 'id-card ' + templateSelect.value; });
+
+    document.getElementById('saveBtn').addEventListener('click', () => {
+      html2canvas(idCard).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'id-card.png';
+        link.href = canvas.toDataURL();
+        link.click();
+      });
+      saveCardData(); // Save to database
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', () => {
+      if(navigator.share){
+        html2canvas(idCard).then(canvas => {
+          canvas.toBlob(blob => {
+            const file = new File([blob], "id-card.png", {type:"image/png"});
+            navigator.share({title:"My ID Card", text:"Here is my generated ID Card", files:[file]});
+          });
+        });
+      } else { alert("Sharing not supported on this browser"); }
+    });
+
+    window.onload = () => {
+      const newID = generateUniqueID();
+      idInput.value = newID;
+      cardId.textContent = newID;
+      generateQR();
+    }
+  </script>
+</body>
+</html>
